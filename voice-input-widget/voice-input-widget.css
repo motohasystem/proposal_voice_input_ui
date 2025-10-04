@@ -9,8 +9,8 @@
 
 /* トリガーブロック */
 .voice-input-trigger-block {
-    width: 200px;
-    height: 200px;
+    width: min(200px, 33vw);
+    height: min(200px, 33vw);
     background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
     border-radius: 20px;
     display: flex;
