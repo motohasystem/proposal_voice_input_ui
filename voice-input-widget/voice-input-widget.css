@@ -1,0 +1,93 @@
+/* VoiceInputWidget スタイル */
+
+.voice-input-widget-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+}
+
+/* トリガーブロック */
+.voice-input-trigger-block {
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.voice-input-trigger-block:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.voice-input-trigger-block.voice-input-active {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    animation: voice-input-pulse 1.5s infinite;
+}
+
+@keyframes voice-input-pulse {
+    0%, 100% {
+        transform: scale(1.1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.voice-input-trigger-text {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* 音声認識結果表示エリア（吹き出し風） */
+.voice-input-recognition-area {
+    position: absolute;
+    top: -20px;
+    left: 220px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 15px 20px;
+    min-width: 250px;
+    max-width: 400px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.voice-input-recognition-area.voice-input-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 吹き出しの三角形（左側中央） */
+.voice-input-recognition-area::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -10px;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 10px solid rgba(255, 255, 255, 0.95);
+}
+
+.voice-input-recognition-text {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.6;
+    word-wrap: break-word;
+    text-align: center;
+    min-height: 1.6em;
+}
