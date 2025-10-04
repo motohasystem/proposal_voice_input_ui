@@ -25,8 +25,24 @@ kuromoji.builder({ dicPath: "node_modules/kuromoji/dict/" }).build((err, tokeniz
     console.log('Kuromoji初期化完了');
 });
 
-// 音声認識の初期化
+// 音声認識の可用性チェック
+let speechRecognitionAvailable = false;
+
 if (SpeechRecognition) {
+    // APIの存在を確認後、実際に使用可能かテスト
+    try {
+        const testRecognition = new SpeechRecognition();
+        testRecognition.lang = 'ja-JP';
+        speechRecognitionAvailable = true;
+        console.log('音声認識API利用可能');
+    } catch (e) {
+        console.error('音声認識API初期化エラー:', e);
+        speechRecognitionAvailable = false;
+    }
+}
+
+// 音声認識の初期化
+if (speechRecognitionAvailable) {
     recognition = new SpeechRecognition();
     recognition.lang = 'ja-JP';
     recognition.continuous = true;
@@ -58,10 +74,12 @@ if (SpeechRecognition) {
 
     recognition.onerror = (event) => {
         console.error('音声認識エラー:', event.error);
-        if (event.error === 'network') {
+        if (event.error === 'network' || event.error === 'not-allowed') {
+            // ネットワークエラーまたはマイク権限拒否（ブラウザのブロック含む）
             isRecording = false;
             trigger.classList.remove('active');
-            trigger.querySelector('.trigger-text').textContent = 'ホバーで音声入力';
+            recognitionArea.classList.remove('visible');
+            showUnsupportedMessage();
         }
     };
 
@@ -79,17 +97,33 @@ if (SpeechRecognition) {
         }
     };
 } else {
-    alert('お使いのブラウザは音声認識に対応していません。Chrome等をご利用ください。');
+    // 音声認識が利用できない場合
+    showUnsupportedMessage();
+}
+
+// 音声認識が利用できない場合のメッセージ表示
+function showUnsupportedMessage() {
+    trigger.style.cursor = 'not-allowed';
+    trigger.style.opacity = '0.6';
+    trigger.querySelector('.trigger-text').innerHTML = '音声認識が利用できません<br><small style="font-size: 12px;">Chrome、Edge、またはSafariをご利用ください</small>';
 }
 
 // トリガーブロックのイベント
 trigger.addEventListener('mouseenter', () => {
+    if (!speechRecognitionAvailable) return; // 音声認識が利用できない場合は何もしない
+
     if (!isRecording && recognition) {
         isRecording = true;
         trigger.classList.add('active');
         trigger.querySelector('.trigger-text').textContent = '音声入力中...';
         recognitionArea.classList.add('visible'); // 吹き出し表示
-        recognition.start();
+
+        try {
+            recognition.start();
+        } catch (e) {
+            console.error('音声認識開始エラー:', e);
+            showUnsupportedMessage();
+        }
     }
 });
 
