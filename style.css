@@ -19,7 +19,9 @@ body {
     height: 80vh;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
     padding: 40px 20px;
 }
 
@@ -44,6 +46,7 @@ body {
 
 /* 中央：トリガーブロック */
 .trigger-container {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -88,14 +91,39 @@ body {
     text-align: center;
 }
 
-/* 下部：音声認識結果表示エリア */
+/* 音声認識結果表示エリア（吹き出し風） */
 .recognition-area {
-    background: rgba(255, 255, 255, 0.9);
+    position: absolute;
+    top: -20px;
+    left: 220px;
+    background: rgba(255, 255, 255, 0.95);
     border-radius: 15px;
-    padding: 20px;
-    min-height: 100px;
-    max-height: 150px;
-    overflow-y: auto;
+    padding: 15px 20px;
+    min-width: 250px;
+    max-width: 400px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.recognition-area.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 吹き出しの三角形（左側中央） */
+.recognition-area::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -10px;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 10px solid rgba(255, 255, 255, 0.95);
 }
 
 .recognition-text {
@@ -103,4 +131,6 @@ body {
     color: #333;
     line-height: 1.6;
     word-wrap: break-word;
+    text-align: center;
+    min-height: 1.6em;
 }

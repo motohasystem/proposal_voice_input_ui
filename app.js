@@ -7,6 +7,7 @@ let kuromojiTokenizer = null;
 
 // DOM要素
 const trigger = document.getElementById('trigger');
+const recognitionArea = document.getElementById('recognition-area');
 const recognitionText = document.getElementById('recognition-text');
 const wordInputs = [
     document.getElementById('word1'),
@@ -87,6 +88,7 @@ trigger.addEventListener('mouseenter', () => {
         isRecording = true;
         trigger.classList.add('active');
         trigger.querySelector('.trigger-text').textContent = '音声入力中...';
+        recognitionArea.classList.add('visible'); // 吹き出し表示
         recognition.start();
     }
 });
@@ -96,6 +98,7 @@ trigger.addEventListener('mouseleave', () => {
         isRecording = false;
         trigger.classList.remove('active');
         trigger.querySelector('.trigger-text').textContent = 'ホバーで音声入力';
+        recognitionArea.classList.remove('visible'); // 吹き出し非表示
         recognitionText.textContent = ''; // 認識結果をクリア
         recognition.stop();
     }
@@ -146,4 +149,9 @@ function extractAndDisplayWords(text) {
         wordInputs[currentWordIndex].value = word;
         currentWordIndex = (currentWordIndex + 1) % 3; // 0, 1, 2を循環
     });
+
+    // 単語を入力したら吹き出しをクリア
+    if (words.length > 0) {
+        recognitionText.textContent = '';
+    }
 }
