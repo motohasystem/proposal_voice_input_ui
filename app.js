@@ -106,52 +106,59 @@ trigger.addEventListener('mouseleave', () => {
 
 // 単語抽出と表示
 function extractAndDisplayWords(text) {
-    const tokens = kuromojiTokenizer.tokenize(text);
+    console.log('認識テキスト:', text, 'length:', text.length);
 
-    console.log('全トークン:', tokens.map(t => `${t.surface_form}(${t.pos})`));
+    let wordToDisplay = text;
 
-    // 連続する名詞・接頭詞・接尾辞を結合（記号・空白は無視）
-    const words = [];
-    let currentNoun = '';
+    // 20文字を超える場合のみ、最初の連続名詞を抽出
+    if (text.length > 20) {
+        const tokens = kuromojiTokenizer.tokenize(text);
+        console.log('全トークン:', tokens.map(t => `${t.surface_form}(${t.pos})`));
 
-    for (let i = 0; i < tokens.length; i++) {
-        const token = tokens[i];
-        const surface = token.surface_form.trim();
+        // テキスト内の最初の連続名詞句を探す
+        let foundNoun = '';
+        let currentNoun = '';
 
-        console.log(`トークン${i}: "${token.surface_form}" (${token.pos}), trim後: "${surface}"`);
+        for (let i = 0; i < tokens.length; i++) {
+            const token = tokens[i];
+            const surface = token.surface_form.trim();
 
-        if (token.pos === '名詞' || token.pos === '接頭詞' || token.pos === '接尾辞') {
-            currentNoun += surface;
-            console.log(`  → currentNoun: "${currentNoun}"`);
-        } else if (token.pos === '記号') {
-            // 記号は無視（名詞が続く可能性があるので currentNoun はリセットしない）
-            console.log(`  → 記号を無視`);
-            continue;
-        } else {
-            // 名詞以外（動詞、助詞など）が来たら区切り
-            console.log(`  → 区切り currentNoun: "${currentNoun}", length: ${currentNoun.length}`);
-            if (currentNoun && currentNoun.length <= 20) {
-                words.push(currentNoun);
+            if (token.pos === '名詞' || token.pos === '接頭詞' || token.pos === '接尾辞') {
+                currentNoun += surface;
+            } else if (token.pos === '記号' && currentNoun) {
+                // 名詞の途中の記号は無視して続行
+                continue;
+            } else {
+                // 名詞以外が来たら、それまでの名詞をチェック
+                if (currentNoun && currentNoun.length <= 20) {
+                    foundNoun = currentNoun;
+                    break; // 最初の有効な名詞句を見つけたら終了
+                }
+                currentNoun = '';
             }
-            currentNoun = '';
+        }
+
+        // ループ終了後、最後の名詞もチェック
+        if (!foundNoun && currentNoun && currentNoun.length <= 20) {
+            foundNoun = currentNoun;
+        }
+
+        if (foundNoun) {
+            wordToDisplay = foundNoun;
+            console.log('20文字超のため最初の名詞句を抽出:', foundNoun);
+        } else {
+            // 名詞句が見つからない場合は元のテキストを使用
+            wordToDisplay = text;
+            console.log('名詞句が見つからないため元のテキストを使用');
         }
     }
-    // 最後の名詞を追加
-    console.log(`ループ終了後 currentNoun: "${currentNoun}", length: ${currentNoun.length}`);
-    if (currentNoun && currentNoun.length <= 20) {
-        words.push(currentNoun);
-    }
 
-    console.log('抽出された単語:', words);
+    console.log('表示する単語:', wordToDisplay);
 
-    // 抽出した単語を順番にテキストエリアに表示
-    words.forEach(word => {
-        wordInputs[currentWordIndex].value = word;
-        currentWordIndex = (currentWordIndex + 1) % 3; // 0, 1, 2を循環
-    });
+    // テキストエリアに表示
+    wordInputs[currentWordIndex].value = wordToDisplay;
+    currentWordIndex = (currentWordIndex + 1) % 3; // 0, 1, 2を循環
 
     // 単語を入力したら吹き出しをクリア
-    if (words.length > 0) {
-        recognitionText.textContent = '';
-    }
+    recognitionText.textContent = '';
 }
