@@ -2,9 +2,8 @@
 
 .voice-input-widget-container {
     position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    bottom: 20px;
+    left: 20px;
     z-index: 9999;
 }
 
@@ -20,9 +19,11 @@
     cursor: pointer;
     transition: all 0.3s ease;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    opacity: 0.3;
 }
 
 .voice-input-trigger-block:hover {
+    opacity: 1;
     transform: scale(1.1);
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
 }
@@ -30,6 +31,7 @@
 .voice-input-trigger-block.voice-input-active {
     background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
     animation: voice-input-pulse 1.5s infinite;
+    opacity: 1;
 }
 
 @keyframes voice-input-pulse {
