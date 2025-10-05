@@ -16,7 +16,11 @@
     bottom: auto;
     left: auto;
     transform: translateY(-50%);
-    z-index: auto;
+}
+
+/* ホバー時にコンテナを最前面に */
+.voice-input-widget-container:hover {
+    z-index: 10000;
 }
 
 /* トリガーブロック */
