@@ -22,14 +22,15 @@ class VoiceInputWidget {
             unsupportedText: options.unsupportedText || '音声認識が利用できません',
             onWordExtracted: options.onWordExtracted || null,
             kuromojiDicPath: options.kuromojiDicPath || 'node_modules/kuromoji/dict/',
-            position: options.position || 'fixed' // 'fixed' または 'inline'
+            position: options.position || 'fixed', // 'fixed' または 'inline'
+            kuromojiTokenizer: options.kuromojiTokenizer || null // 外部から渡されたトークナイザー
         };
 
         // 状態管理
         this.recognition = null;
         this.isRecording = false;
         this.currentIndex = 0;
-        this.kuromojiTokenizer = null;
+        this.kuromojiTokenizer = this.options.kuromojiTokenizer; // 外部から渡された場合は使用
         this.speechRecognitionAvailable = false;
         this.targetInputs = [];
 
@@ -41,6 +42,12 @@ class VoiceInputWidget {
      * 初期化処理
      */
     init() {
+        console.log('VoiceInputWidget: 初期化開始', {
+            targetIds: this.options.targetIds,
+            extractNoun: this.options.extractNoun,
+            hasKuromojiTokenizer: !!this.kuromojiTokenizer
+        });
+
         // ターゲット要素を取得
         this.targetInputs = this.options.targetIds
             .map(id => document.getElementById(id))
@@ -51,9 +58,12 @@ class VoiceInputWidget {
             return;
         }
 
-        // Kuromojiの初期化
-        if (this.options.extractNoun && typeof kuromoji !== 'undefined') {
+        // Kuromojiの初期化（外部から渡されていない場合のみ）
+        if (this.options.extractNoun && !this.kuromojiTokenizer && typeof kuromoji !== 'undefined') {
+            console.log('VoiceInputWidget: Kuromoji自己初期化を開始');
             this.initKuromoji();
+        } else if (this.kuromojiTokenizer) {
+            console.log('VoiceInputWidget: 外部のKuromojiTokenizerを使用');
         }
 
         // UIの作成

@@ -18,12 +18,15 @@
      * Kuromojiの初期化
      */
     function initKuromoji() {
+        console.log('[VoiceInput] Kuromoji読み込み開始');
         // Chrome拡張機能内のKuromojiを読み込み
         const script = document.createElement('script');
         script.src = chrome.runtime.getURL('lib/kuromoji.js');
         script.onload = () => {
+            console.log('[VoiceInput] Kuromoji.jsロード完了');
             if (typeof kuromoji !== 'undefined') {
                 const dicPath = chrome.runtime.getURL('dict/');
+                console.log('[VoiceInput] 辞書パス:', dicPath);
                 kuromoji.builder({ dicPath: dicPath }).build((err, tokenizer) => {
                     if (err) {
                         console.error('[VoiceInput] Kuromoji初期化エラー:', err);
@@ -35,7 +38,12 @@
                     // Kuromoji初期化後にウィジェットを適用
                     applyToAllTextFields();
                 });
+            } else {
+                console.error('[VoiceInput] kuromojiオブジェクトが見つかりません');
             }
+        };
+        script.onerror = (error) => {
+            console.error('[VoiceInput] Kuromoji.js読み込みエラー:', error);
         };
         document.head.appendChild(script);
     }
@@ -119,7 +127,8 @@
                     triggerText: '🎤',
                     activeText: '●',
                     maxLength: 200,
-                    extractNoun: true
+                    extractNoun: true,
+                    kuromojiTokenizer: kuromojiTokenizer // content.jsで初期化したトークナイザーを渡す
                 });
 
                 widgets.push(widget);
