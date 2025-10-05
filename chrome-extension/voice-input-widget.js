@@ -71,9 +71,6 @@ class VoiceInputWidget {
 
         // 音声認識の初期化
         this.initSpeechRecognition();
-
-        // 吹き出しの初期表示
-        this.showIdleState();
     }
 
     /**
@@ -209,7 +206,7 @@ class VoiceInputWidget {
         if (event.error === 'network' || event.error === 'not-allowed') {
             this.isRecording = false;
             this.trigger.classList.remove('voice-input-active');
-            this.showIdleState();
+            this.recognitionArea.classList.remove('voice-input-visible');
             this.showUnsupportedMessage();
         }
     }
@@ -308,8 +305,10 @@ class VoiceInputWidget {
             this.isRecording = true;
             this.trigger.classList.add('voice-input-active');
             this.trigger.querySelector('.voice-input-trigger-text').textContent = this.options.activeText;
+
+            // 吹き出しを表示して👂を表示
             this.recognitionArea.classList.add('voice-input-visible');
-            this.recognitionText.textContent = ''; // 認識開始時にクリア
+            this.recognitionText.textContent = '👂';
 
             try {
                 this.recognition.start();
@@ -328,7 +327,11 @@ class VoiceInputWidget {
             this.isRecording = false;
             this.trigger.classList.remove('voice-input-active');
             this.trigger.querySelector('.voice-input-trigger-text').textContent = this.options.triggerText;
-            this.showIdleState(); // アイドル状態に戻す
+
+            // 吹き出しを非表示
+            this.recognitionArea.classList.remove('voice-input-visible');
+            this.recognitionText.textContent = '';
+
             this.recognition.stop();
         }
     }

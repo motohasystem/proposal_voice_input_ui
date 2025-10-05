@@ -100,8 +100,6 @@
     top: 50%;
     left: 50px;
     transform: translateY(-50%);
-    opacity: 1;
-    visibility: visible;
 }
 
 .voice-input-recognition-area.voice-input-visible {
