@@ -132,8 +132,9 @@ class VoiceInputWidget {
      * イベントリスナーの追加
      */
     attachEventListeners() {
-        this.trigger.addEventListener('mouseenter', () => this.startRecognition());
-        this.trigger.addEventListener('mouseleave', () => this.stopRecognition());
+        // コンテナ全体でマウスイベントを処理（安定性向上）
+        this.container.addEventListener('mouseenter', () => this.startRecognition());
+        this.container.addEventListener('mouseleave', () => this.stopRecognition());
     }
 
     /**
