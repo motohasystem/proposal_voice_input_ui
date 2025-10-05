@@ -21,7 +21,8 @@ class VoiceInputWidget {
             activeText: options.activeText || '音声入力中...',
             unsupportedText: options.unsupportedText || '音声認識が利用できません',
             onWordExtracted: options.onWordExtracted || null,
-            kuromojiDicPath: options.kuromojiDicPath || 'node_modules/kuromoji/dict/'
+            kuromojiDicPath: options.kuromojiDicPath || 'node_modules/kuromoji/dict/',
+            position: options.position || 'fixed' // 'fixed' または 'inline'
         };
 
         // 状態管理
@@ -83,6 +84,12 @@ class VoiceInputWidget {
         // コンテナを作成
         const container = document.createElement('div');
         container.className = 'voice-input-widget-container';
+
+        // position モードに応じてクラスを追加
+        if (this.options.position === 'inline') {
+            container.classList.add('voice-input-inline');
+        }
+
         container.innerHTML = `
             <div class="voice-input-trigger-block">
                 <span class="voice-input-trigger-text">${this.options.triggerText}</span>
@@ -92,8 +99,15 @@ class VoiceInputWidget {
             </div>
         `;
 
-        // bodyに追加
-        document.body.appendChild(container);
+        // 配置先を決定
+        if (this.options.position === 'inline' && this.targetInputs.length > 0) {
+            // inline モード: 最初のターゲット要素の親に追加
+            const targetParent = this.targetInputs[0].parentElement;
+            targetParent.appendChild(container);
+        } else {
+            // fixed モード: bodyに追加
+            document.body.appendChild(container);
+        }
 
         // DOM要素を保存
         this.trigger = container.querySelector('.voice-input-trigger-block');

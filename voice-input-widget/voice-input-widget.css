@@ -1,10 +1,21 @@
 /* VoiceInputWidget スタイル */
 
+/* fixedモード（デフォルト）: 左下固定 */
 .voice-input-widget-container {
     position: fixed;
     bottom: 20px;
     left: 20px;
     z-index: 9999;
+}
+
+/* inlineモード: テキストエリアの内部右端に配置 */
+.voice-input-widget-container.voice-input-inline {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    bottom: auto;
+    left: auto;
+    transform: translateY(-50%);
 }
 
 /* トリガーブロック */
@@ -20,6 +31,18 @@
     transition: all 0.3s ease;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     opacity: 0.3;
+}
+
+/* inlineモードでのトリガーブロック: 小さなボタン */
+.voice-input-inline .voice-input-trigger-block {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.voice-input-inline .voice-input-trigger-block:hover {
+    transform: scale(1.05);
 }
 
 .voice-input-trigger-block:hover {
@@ -50,6 +73,12 @@
     text-align: center;
 }
 
+/* inlineモードでのテキスト: 小さなアイコン表示 */
+.voice-input-inline .voice-input-trigger-text {
+    font-size: 20px;
+    line-height: 1;
+}
+
 /* 音声認識結果表示エリア（吹き出し風） */
 .voice-input-recognition-area {
     position: absolute;
@@ -64,6 +93,13 @@
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* inlineモードでの吹き出し位置調整 */
+.voice-input-inline .voice-input-recognition-area {
+    top: 50%;
+    left: 50px;
+    transform: translateY(-50%);
 }
 
 .voice-input-recognition-area.voice-input-visible {

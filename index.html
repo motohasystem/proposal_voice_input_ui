@@ -11,9 +11,15 @@
     <div class="container">
         <!-- 上部：単語表示用テキストエリア -->
         <div class="word-area">
-            <input type="text" id="word1" class="word-input">
-            <input type="text" id="word2" class="word-input">
-            <input type="text" id="word3" class="word-input">
+            <div class="word-input-wrapper">
+                <input type="text" id="word1" class="word-input">
+            </div>
+            <div class="word-input-wrapper">
+                <input type="text" id="word2" class="word-input">
+            </div>
+            <div class="word-input-wrapper">
+                <input type="text" id="word3" class="word-input">
+            </div>
         </div>
     </div>
 
@@ -23,12 +29,33 @@
     <!-- VoiceInputWidget -->
     <script src="voice-input-widget/voice-input-widget.js"></script>
 
-    <!-- 初期化 -->
+    <!-- 初期化：各テキストエリアに個別トリガーを配置 -->
     <script>
-        const widget = new VoiceInputWidget({
-            targetIds: ['word1', 'word2', 'word3'],
+        const widget1 = new VoiceInputWidget({
+            targetIds: ['word1'],
             maxLength: 20,
-            extractNoun: true
+            extractNoun: true,
+            position: 'inline',
+            triggerText: '🎤',
+            activeText: '●'
+        });
+
+        const widget2 = new VoiceInputWidget({
+            targetIds: ['word2'],
+            maxLength: 20,
+            extractNoun: true,
+            position: 'inline',
+            triggerText: '🎤',
+            activeText: '●'
+        });
+
+        const widget3 = new VoiceInputWidget({
+            targetIds: ['word3'],
+            maxLength: 20,
+            extractNoun: true,
+            position: 'inline',
+            triggerText: '🎤',
+            activeText: '●'
         });
     </script>
 </body>
