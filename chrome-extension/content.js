@@ -18,12 +18,13 @@
      * Kuromojiの初期化
      */
     function initKuromoji() {
-        // Kuromojiのスクリプトを動的に読み込み
+        // Chrome拡張機能内のKuromojiを読み込み
         const script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/npm/kuromoji@0.1.2/build/kuromoji.js';
+        script.src = chrome.runtime.getURL('lib/kuromoji.js');
         script.onload = () => {
             if (typeof kuromoji !== 'undefined') {
-                kuromoji.builder({ dicPath: "https://cdn.jsdelivr.net/npm/kuromoji@0.1.2/dict/" }).build((err, tokenizer) => {
+                const dicPath = chrome.runtime.getURL('dict/');
+                kuromoji.builder({ dicPath: dicPath }).build((err, tokenizer) => {
                     if (err) {
                         console.error('[VoiceInput] Kuromoji初期化エラー:', err);
                         return;

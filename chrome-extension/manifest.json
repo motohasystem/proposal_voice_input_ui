@@ -23,7 +23,11 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["voice-input-widget.css"],
+      "resources": [
+        "voice-input-widget.css",
+        "lib/kuromoji.js",
+        "dict/*.gz"
+      ],
       "matches": ["<all_urls>"]
     }
   ]
