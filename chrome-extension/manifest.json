@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Voice Input Widget",
+  "version": "1.0.0",
+  "description": "すべてのテキストフィールドに音声入力機能を追加します",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["voice-input-widget.js", "content.js"],
+      "css": ["voice-input-widget.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["voice-input-widget.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
