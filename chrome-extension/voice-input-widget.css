@@ -137,3 +137,17 @@
     text-align: center;
     min-height: 1.6em;
 }
+
+/* 耳アイコンのpulseアニメーション */
+.voice-input-recognition-text.voice-input-listening {
+    animation: ear-pulse 2s ease-in-out infinite;
+}
+
+@keyframes ear-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}

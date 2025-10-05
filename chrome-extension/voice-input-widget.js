@@ -189,7 +189,8 @@ class VoiceInputWidget {
             }
         }
 
-        // 認識結果を吹き出しに表示
+        // 認識結果を吹き出しに表示（アニメーション解除）
+        this.recognitionText.classList.remove('voice-input-listening');
         this.recognitionText.textContent = finalTranscript || interimTranscript;
 
         // 確定した音声のみ処理
@@ -207,6 +208,7 @@ class VoiceInputWidget {
             this.isRecording = false;
             this.trigger.classList.remove('voice-input-active');
             this.recognitionArea.classList.remove('voice-input-visible');
+            this.recognitionText.classList.remove('voice-input-listening');
             this.showUnsupportedMessage();
         }
     }
@@ -257,8 +259,9 @@ class VoiceInputWidget {
             this.options.onWordExtracted(wordToDisplay);
         }
 
-        // アイドル状態に戻す
+        // アイドル状態に戻す（アニメーション再開）
         this.recognitionText.textContent = '👂';
+        this.recognitionText.classList.add('voice-input-listening');
     }
 
     /**
@@ -306,9 +309,10 @@ class VoiceInputWidget {
             this.trigger.classList.add('voice-input-active');
             this.trigger.querySelector('.voice-input-trigger-text').textContent = this.options.activeText;
 
-            // 吹き出しを表示して👂を表示
+            // 吹き出しを表示して👂を表示（アニメーション付き）
             this.recognitionArea.classList.add('voice-input-visible');
             this.recognitionText.textContent = '👂';
+            this.recognitionText.classList.add('voice-input-listening');
 
             try {
                 this.recognition.start();
@@ -328,8 +332,9 @@ class VoiceInputWidget {
             this.trigger.classList.remove('voice-input-active');
             this.trigger.querySelector('.voice-input-trigger-text').textContent = this.options.triggerText;
 
-            // 吹き出しを非表示
+            // 吹き出しを非表示（アニメーション解除）
             this.recognitionArea.classList.remove('voice-input-visible');
+            this.recognitionText.classList.remove('voice-input-listening');
             this.recognitionText.textContent = '';
 
             this.recognition.stop();
@@ -342,6 +347,7 @@ class VoiceInputWidget {
     showIdleState() {
         this.recognitionArea.classList.add('voice-input-visible');
         this.recognitionText.textContent = '👂';
+        this.recognitionText.classList.add('voice-input-listening');
     }
 
     /**
