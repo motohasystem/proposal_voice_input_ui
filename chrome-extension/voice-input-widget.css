@@ -16,6 +16,7 @@
     bottom: auto;
     left: auto;
     transform: translateY(-50%);
+    z-index: auto;
 }
 
 /* トリガーブロック */
