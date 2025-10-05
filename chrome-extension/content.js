@@ -18,34 +18,27 @@
      * Kuromojiの初期化
      */
     function initKuromoji() {
-        console.log('[VoiceInput] Kuromoji読み込み開始');
-        // Chrome拡張機能内のKuromojiを読み込み
-        const script = document.createElement('script');
-        script.src = chrome.runtime.getURL('lib/kuromoji.js');
-        script.onload = () => {
-            console.log('[VoiceInput] Kuromoji.jsロード完了');
-            if (typeof kuromoji !== 'undefined') {
-                const dicPath = chrome.runtime.getURL('dict/');
-                console.log('[VoiceInput] 辞書パス:', dicPath);
-                kuromoji.builder({ dicPath: dicPath }).build((err, tokenizer) => {
-                    if (err) {
-                        console.error('[VoiceInput] Kuromoji初期化エラー:', err);
-                        return;
-                    }
-                    kuromojiTokenizer = tokenizer;
-                    console.log('[VoiceInput] Kuromoji初期化完了');
+        console.log('[VoiceInput] Kuromoji初期化開始');
 
-                    // Kuromoji初期化後にウィジェットを適用
-                    applyToAllTextFields();
-                });
-            } else {
-                console.error('[VoiceInput] kuromojiオブジェクトが見つかりません');
+        if (typeof kuromoji === 'undefined') {
+            console.error('[VoiceInput] kuromojiオブジェクトが見つかりません');
+            return;
+        }
+
+        const dicPath = chrome.runtime.getURL('dict/');
+        console.log('[VoiceInput] 辞書パス:', dicPath);
+
+        kuromoji.builder({ dicPath: dicPath }).build((err, tokenizer) => {
+            if (err) {
+                console.error('[VoiceInput] Kuromoji初期化エラー:', err);
+                return;
             }
-        };
-        script.onerror = (error) => {
-            console.error('[VoiceInput] Kuromoji.js読み込みエラー:', error);
-        };
-        document.head.appendChild(script);
+            kuromojiTokenizer = tokenizer;
+            console.log('[VoiceInput] Kuromoji初期化完了');
+
+            // Kuromoji初期化後にウィジェットを適用
+            applyToAllTextFields();
+        });
     }
 
     /**
