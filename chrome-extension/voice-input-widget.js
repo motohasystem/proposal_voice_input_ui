@@ -120,6 +120,7 @@ class VoiceInputWidget {
         }
 
         // DOM要素を保存
+        this.container = container;
         this.trigger = container.querySelector('.voice-input-trigger-block');
         this.recognitionArea = container.querySelector('.voice-input-recognition-area');
         this.recognitionText = container.querySelector('.voice-input-recognition-text');
