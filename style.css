@@ -53,6 +53,24 @@ body {
     font-weight: bold;
 }
 
+/* 名詞句モードチェックボックス */
+.noun-phrase-mode {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.noun-mode-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
 /* 中央：トリガーブロック */
 .trigger-container {
     position: relative;

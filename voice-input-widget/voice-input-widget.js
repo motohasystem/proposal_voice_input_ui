@@ -17,6 +17,7 @@ class VoiceInputWidget {
             targetIds: options.targetIds || [],
             maxLength: options.maxLength || 20,
             extractNoun: options.extractNoun !== false, // デフォルトtrue
+            extractNounPhraseOnly: options.extractNounPhraseOnly || false, // 名詞句のみ抽出モード
             triggerText: options.triggerText || 'ホバーで音声入力',
             activeText: options.activeText || '音声入力中...',
             unsupportedText: options.unsupportedText || '音声認識が利用できません',
@@ -225,8 +226,18 @@ class VoiceInputWidget {
 
         let wordToDisplay = text;
 
-        // 20文字を超える場合のみ、最初の連続名詞を抽出
-        if (this.options.extractNoun && text.length > this.options.maxLength && this.kuromojiTokenizer) {
+        // 名詞句のみ抽出モード
+        if (this.options.extractNounPhraseOnly && this.kuromojiTokenizer) {
+            const extractedNoun = this.extractFirstNoun(text);
+            if (extractedNoun) {
+                wordToDisplay = extractedNoun;
+                console.log('名詞句のみ抽出:', extractedNoun);
+            } else {
+                console.log('名詞句が見つからないため元のテキストを使用');
+            }
+        }
+        // 通常モード: 20文字を超える場合のみ名詞を抽出
+        else if (this.options.extractNoun && text.length > this.options.maxLength && this.kuromojiTokenizer) {
             const extractedNoun = this.extractFirstNoun(text);
             if (extractedNoun) {
                 wordToDisplay = extractedNoun;
@@ -328,6 +339,14 @@ class VoiceInputWidget {
         this.trigger.style.opacity = '0.6';
         this.trigger.querySelector('.voice-input-trigger-text').innerHTML =
             `${this.options.unsupportedText}<br><small style="font-size: 12px;">Chrome、Edge、またはSafariをご利用ください</small>`;
+    }
+
+    /**
+     * 名詞句のみ抽出モードを設定
+     */
+    setExtractNounPhraseOnly(enabled) {
+        this.options.extractNounPhraseOnly = enabled;
+        console.log('名詞句のみ抽出モード:', enabled);
     }
 
     /**
